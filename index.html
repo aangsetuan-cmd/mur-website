@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Bucin Cinta Kita</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background-color: #ffe6f2;
+            color: #ff1493;
+            text-align: center;
+            padding: 20px;
+            transition: background-color 0.5s, color 0.5s;
+        }
+        .intro {
+            display: block;
+        }
+        .main {
+            display: none;
+        }
+        .question {
+            margin: 20px 0;
+        }
+        button {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        button:hover {
+            background-color: #ff1493;
+        }
+        .no-text {
+            position: absolute;
+            font-size: 24px;
+            color: red;
+            animation: dodge 2s infinite;
+        }
+        @keyframes dodge {
+            0% { left: 50%; }
+            25% { left: 60%; }
+            50% { left: 40%; }
+            75% { left: 70%; }
+            100% { left: 50%; }
+        }
+        .yes-message {
+            font-size: 24px;
+            color: #ff69b4;
+        }
+        .photo-upload {
+            margin: 20px 0;
+        }
+        .profile {
+            margin: 20px 0;
+        }
+        .characters {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .character {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #ff69b4;
+        }
+        .character.selected {
+            border-color: #ff1493;
+        }
+        .theme-selector {
+            margin: 20px 0;
+        }
+        .drawer {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .drawer-item {
+            width: 100px;
+            height: 100px;
+            background-color: #ffb6c1;
+            border: 1px solid #ff69b4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .cat-gif {
+            width: 100px;
+            height: 100px;
+            margin: 20px auto;
+        }
+        .memory-table {
+            margin: 20px auto;
+            width: 400px;
+            border-collapse: collapse;
+        }
+        .memory-table td {
+            border: 1px solid #ff69b4;
+            padding: 10px;
+            text-align: center;
+        }
+        .memory-input {
+            width: 100%;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="intro">
+        <h1>Hai Sayang! 😘</h1>
+        <p>Siapa kamu? <input type="text" id="name" placeholder="Masukkan nama kamu"></p>
+        <p>Apakah kamu murni kasih? <input type="text" id="pure" placeholder="Ya/Tidak"></p>
+        <div class="question">
+            <p>Apakah kamu suka aku? 💕</p>
+            <button id="yes-btn">Ya</button>
+            <button id="no-btn">Tidak</button>
+        </div>
+        <div id="no-animation" class="no-text" style="display: none;">Tidak</div>
+    </div>
+
+    <div class="main">
+        <h1>Selamat Datang, <span id="user-name"></span>! Kamu nambah manis ketika senyum 😊</h1>
+        
+        <div class="photo-upload">
+            <h2>Tempat Foto Kenangan Kita</h2>
+            <input type="file" id="photo-input" multiple accept="image/*">
+            <div id="photo-gallery"></div>
+        </div>
+        
+        <div class="profile">
+            <h2>Profil Bucin Kita</h2>
+            <img id="profile-pic" src="" alt="Foto Profil" style="width: 150px; height: 150px; border-radius: 50%; border: 2px solid #ff69b4;">
+            <br>
+            <input type="file" id="profile-input" accept="image/*">
+            <p>Album Foto: <input type="file" id="album-input" multiple accept="image/*"></p>
+            <div id="album-gallery"></div>
+        </div>
+        
+        <div class="characters">
+            <h2>Pilih Karakter Anime Lucu (Hanya Sekali!)</h2>
+            <img class="character" src="https://via.placeholder.com/100?text=Anime1" alt="Anime 1" data-id="1">
+            <img class="character" src="https://via.placeholder.com/100?text=Anime2" alt="Anime 2" data-id="2">
+            <img class="character" src="https://via.placeholder.com/100?text=Anime3" alt="Anime 3" data-id="3">
+            <img class="character" src="https://via.placeholder.com/100?text=Anime4" alt="Anime 4" data-id="4">
+        </div>
+        
+        <div class="theme-selector">
+            <h2>Ganti Tema/Latar Belakang</h2>
+            <select id="theme-select">
+                <option value="#ffe6f2">Pink Lucu</option>
+                <option value="#e6f7ff">Biru Muda</option>
+                <option value="#f0f8ff">Putih Salju</option>
+                <option value="#fffacd">Kuning Cerah</option>
+            </select>
+        </div>
+        
+        <div class="drawer">
+            <h2>Meja 4 Laci Kenangan</h2>
+            <table class="memory-table">
+                <tr>
+                    <td class="drawer-item" onclick="openDrawer(1)">Laci 1<br><textarea class="memory-input" id="memory1" placeholder="Kenangan..."></textarea></td>
+                    <td class="drawer-item" onclick="openDrawer(2)">Laci 2<br><textarea class="memory-input" id="memory2" placeholder="Kenangan..."></textarea></td>
+                </tr>
+                <tr>
+                    <td class="drawer-item" onclick="openDrawer(3)">Laci 3<br><textarea class="memory-input" id="memory3" placeholder="Kenangan..."></textarea></td>
+                    <td class="drawer-item" onclick="openDrawer(4)">Laci 4<br><textarea class="memory-input" id="memory4" placeholder="Kenangan..."></textarea></td>
+                </tr>
+            </table>
+        </div>
+        
+        <img class="cat-gif" src="https://media.giphy.com/media/3o7TKz9bX9v9KzJf8g/giphy.gif" alt="Kucing Lucu GIF">
+    </div>
+
+    <script>
+        let selectedCharacter = null;
+        let characterSelected = false;
+
+        document.getElementById('yes-btn').addEventListener('click', function() {
+            const name = document.getElementById('name').value;
+            const pure = document.getElementById('pure').value;
+            if (name && pure.toLowerCase() === 'ya') {
+                document.querySelector('.intro').style.display = 'none';
+                document.querySelector('.main').style.display = 'block';
+                document.getElementById('user-name').textContent = name;
+            } else {
+                alert('Harus isi nama dan jawab "ya" untuk murni kasih!');
+            }
+        });
+
+        document.getElementById('no-btn').addEventListener('click', function() {
+            const noText = document.getElementById('no-animation');
+            noText.style.display = 'block';
+            setTimeout(() => {
+                noText.style.display = 'none';
+            }, 2000);
+        });
+
+        // Photo upload
+        document.getElementById('photo-input').addEventListener('change', function(event) {
+            const files = event.target.files;
+            const gallery = document.getElementById('photo-gallery');
+            gallery.innerHTML = '';
+            for (let file of files) {
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(file);
+                img.style.width = '100px';
+                img.style.margin = '5px';
+                gallery.appendChild(img);
+            }
+        });
+
+        // Profile pic
+        document.getElementById('profile-input').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                document.getElementById('profile-pic').src = URL.createObjectURL(file);
+            }
+        });
+
+        // Album
+        document.getElementById('album-input').addEventListener('change', function(event) {
+            const files = event.target.files;
+            const gallery = document.getElementById('album-gallery');
+            gallery.innerHTML = '';
+            for (let file of files) {
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(file);
+                img.style.width = '100px';
+                img.style.margin = '5px';
+                gallery.appendChild(img);
+            }
+        });
+
+        // Character selection
+        document.querySelectorAll('.character').forEach(char => {
+            char.addEventListener('click', function() {
+                if (!characterSelected) {
+                    if (selectedCharacter) {
+                        selectedCharacter.classList.remove('selected');
+                    }
+                    this.classList.add('selected');
+                    selectedCharacter = this;
+                    characterSelected = true;
+                    alert('Karakter dipilih! Tidak bisa ganti lagi.');
+                }
+            });
+        });
+
+        // Theme change
+        document.getElementById('theme-select').addEventListener('change', function() {
+            document.body.style.backgroundColor = this.value;
+        });
+
+        // Drawer function
+        function openDrawer(num) {
+            const memory = document.getElementById('memory' + num).value;
+            alert('Kenangan di Laci ' + num + ': ' + memory);
+        }
+    </script>
+</body>
+</html>
