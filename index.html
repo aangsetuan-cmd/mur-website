@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Bucin Cinta Kita 💕</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="hearts-container"></div>
+
+    <!-- Intro Section -->
+    <div class="intro" id="intro-section">
+        <div class="intro-card">
+            <h1 class="animated-title">Hai Sayang! 😘</h1>
+            <div class="form-group">
+                <label for="name">Siapa kamu?</label>
+                <input type="text" id="name" placeholder="Masukkan nama kamu" class="input-field">
+            </div>
+            <div class="form-group">
+                <label for="pure">Apakah kamu murni kasih?</label>
+                <input type="text" id="pure" placeholder="Ya/Tidak" class="input-field">
+            </div>
+            <div class="question">
+                <p class="question-text">Apakah kamu suka aku? 💕</p>
+                <div class="button-group">
+                    <button id="yes-btn" class="btn btn-yes">Ya ❤️</button>
+                    <button id="no-btn" class="btn btn-no">Tidak</button>
+                </div>
+            </div>
+            <div id="no-animation" class="no-text">Tidak 😢</div>
+        </div>
+    </div>
+
+    <!-- Main Section -->
+    <div class="main" id="main-section">
+        <div class="container">
+            <h1 class="welcome-title">Selamat Datang, <span id="user-name"></span>! 😊</h1>
+            <p class="subtitle">Kamu nambah manis ketika senyum 💖</p>
+            
+            <!-- Theme Selector -->
+            <div class="section theme-section">
+                <h2 class="section-title">🎨 Ganti Tema/Latar Belakang</h2>
+                <div class="theme-options">
+                    <button class="theme-btn" data-theme="pink">Pink Lucu 💗</button>
+                    <button class="theme-btn" data-theme="blue">Biru Muda 💙</button>
+                    <button class="theme-btn" data-theme="purple">Ungu Romantis 💜</button>
+                    <button class="theme-btn" data-theme="peach">Peach Manis 🍑</button>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div class="section profile-section">
+                <h2 class="section-title">👤 Profil Bucin Kita</h2>
+                <div class="profile-card">
+                    <div class="profile-pic-container">
+                        <img id="profile-pic" src="https://via.placeholder.com/150?text=Upload+Foto" alt="Foto Profil" class="profile-pic">
+                        <label for="profile-input" class="upload-label">
+                            <span>📷 Ganti Foto</span>
+                        </label>
+                        <input type="file" id="profile-input" accept="image/*" class="file-input">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Character Selection -->
+            <div class="section characters-section">
+                <h2 class="section-title">🎭 Pilih Karakter Anime Lucu (Hanya Sekali!)</h2>
+                <p class="section-subtitle">Pilih karakter favoritmu, tapi ingat... hanya sekali ya! 😉</p>
+                <div class="characters-grid">
+                    <div class="character-card" data-id="1">
+                        <div class="character-img" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <span class="character-emoji">🐱</span>
+                        </div>
+                        <p class="character-name">Neko Chan</p>
+                    </div>
+                    <div class="character-card" data-id="2">
+                        <div class="character-img" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <span class="character-emoji">🦊</span>
+                        </div>
+                        <p class="character-name">Kitsune Kun</p>
+                    </div>
+                    <div class="character-card" data-id="3">
+                        <div class="character-img" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <span class="character-emoji">🐰</span>
+                        </div>
+                        <p class="character-name">Usagi San</p>
+                    </div>
+                    <div class="character-card" data-id="4">
+                        <div class="character-img" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <span class="character-emoji">🐼</span>
+                        </div>
+                        <p class="character-name">Panda Sama</p>
+                    </div>
+                </div>
+                <div id="character-selected-msg" class="selected-message"></div>
+            </div>
+
+            <!-- Photo Gallery -->
+            <div class="section photo-section">
+                <h2 class="section-title">📸 Tempat Foto Kenangan Kita</h2>
+                <p class="section-subtitle">Upload foto-foto indah kita bersama 💑</p>
+                <div class="upload-area">
+                    <label for="photo-input" class="upload-box">
+                        <div class="upload-icon">📷</div>
+                        <p>Klik untuk upload foto</p>
+                        <span class="upload-hint">Bisa pilih banyak foto sekaligus</span>
+                    </label>
+                    <input type="file" id="photo-input" multiple accept="image/*" class="file-input">
+                </div>
+                <div id="photo-gallery" class="photo-gallery"></div>
+            </div>
+
+            <!-- Album Section -->
+            <div class="section album-section">
+                <h2 class="section-title">🖼️ Album Foto Spesial</h2>
+                <p class="section-subtitle">Koleksi momen berharga kita</p>
+                <div class="upload-area">
+                    <label for="album-input" class="upload-box">
+                        <div class="upload-icon">🎨</div>
+                        <p>Upload ke Album</p>
+                        <span class="upload-hint">Simpan kenangan terindah</span>
+                    </label>
+                    <input type="file" id="album-input" multiple accept="image/*" class="file-input">
+                </div>
+                <div id="album-gallery" class="photo-gallery"></div>
+            </div>
+
+            <!-- Memory Drawer -->
+            <div class="section drawer-section">
+                <h2 class="section-title">💝 Meja 4 Laci Kenangan</h2>
+                <p class="section-subtitle">Simpan cerita dan kenangan manis kita di setiap laci</p>
+                <div class="drawer-grid">
+                    <div class="drawer-item" data-drawer="1">
+                        <div class="drawer-header">
+                            <span class="drawer-icon">💌</span>
+                            <h3>Laci 1</h3>
+                        </div>
+                        <textarea class="memory-input" id="memory1" placeholder="Tulis kenangan pertama kita..."></textarea>
+                        <button class="save-btn" onclick="saveMemory(1)">💾 Simpan</button>
+                    </div>
+                    <div class="drawer-item" data-drawer="2">
+                        <div class="drawer-header">
+                            <span class="drawer-icon">💖</span>
+                            <h3>Laci 2</h3>
+                        </div>
+                        <textarea class="memory-input" id="memory2" placeholder="Tulis momen spesial kita..."></textarea>
+                        <button class="save-btn" onclick="saveMemory(2)">💾 Simpan</button>
+                    </div>
+                    <div class="drawer-item" data-drawer="3">
+                        <div class="drawer-header">
+                            <span class="drawer-icon">💗</span>
+                            <h3>Laci 3</h3>
+                        </div>
+                        <textarea class="memory-input" id="memory3" placeholder="Tulis cerita lucu kita..."></textarea>
+                        <button class="save-btn" onclick="saveMemory(3)">💾 Simpan</button>
+                    </div>
+                    <div class="drawer-item" data-drawer="4">
+                        <div class="drawer-header">
+                            <span class="drawer-icon">💕</span>
+                            <h3>Laci 4</h3>
+                        </div>
+                        <textarea class="memory-input" id="memory4" placeholder="Tulis harapan kita..."></textarea>
+                        <button class="save-btn" onclick="saveMemory(4)">💾 Simpan</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cute Animation -->
+            <div class="section animation-section">
+                <h2 class="section-title">🐱 Kucing Lucu Buat Kamu</h2>
+                <div class="cat-container">
+                    <img class="cat-gif" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="Kucing Lucu GIF">
+                </div>
+            </div>
+
+            <!-- Love Counter -->
+            <div class="section counter-section">
+                <h2 class="section-title">⏰ Penghitung Hari Bersama</h2>
+                <div class="counter-card">
+                    <label for="start-date">Tanggal Mulai Hubungan:</label>
+                    <input type="date" id="start-date" class="date-input">
+                    <button id="calculate-btn" class="btn btn-calculate">Hitung 💕</button>
+                    <div id="days-together" class="days-result"></div>
+                </div>
+            </div>
+
+            <!-- Love Messages -->
+            <div class="section messages-section">
+                <h2 class="section-title">💌 Pesan Cinta</h2>
+                <div class="message-card">
+                    <p id="love-message" class="love-message">Klik tombol untuk pesan cinta random!</p>
+                    <button id="random-message-btn" class="btn btn-message">💝 Pesan Baru</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
